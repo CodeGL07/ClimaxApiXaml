@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApiProva.MainPage">
+
+    <ScrollView>
+        <!-- CORREÇÃO 1: Fechamento correto do '>' na tag abaixo -->
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <SearchBar Placeholder="Digite o CEP..."
+                       Keyboard="Numeric"
+                       MaxLength="8"
+                       SearchButtonPressed="OnBuscarClimaPorCepPressed" />
+
+            <!-- Área de Exibição dos Resultados -->
+            <VerticalStackLayout Padding="30,0" Spacing="10">
+
+                <Label x:Name="lblCidade" Text="Cidade: --" FontSize="18" FontAttributes="Bold" />
+                <Label x:Name="lblTemperatura" Text="Temperatura: -- °C" FontSize="24" TextColor="#2196F3" />
+                <Label x:Name="lblCondicao" Text="Condição: --" FontSize="16" />
+                <Label x:Name="lblUmidade" Text="Umidade: --%" FontSize="14" />
+
+                <Label x:Name="ResultadoLabel"
+                       Text="6"
+                       Style="{StaticResource Headline}"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Entry x:Name="PesquisarLocal"
+                       Keyboard="Text"
+                       TextChanged="PesquisarLocal_TextChanged"
+                       Text="0"
+                       Placeholder="Digite o Endereço"/>
+
+                <Button x:Name="PesquisarButton"
+                        Text="Pesquisar Local" 
+                        SemanticProperties.Hint="Pesquisa um local"
+                        Clicked="PesquisarLocal_Clicked"
+                        HorizontalOptions="Fill" />
+
+               
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
